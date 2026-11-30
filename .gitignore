@@ -1,0 +1,29 @@
+# Entorno virtual
+.venv/
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local y archivos auxiliares de SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Configuración local
+.env
+.vscode/
+
+# Resultados de pruebas
+.coverage
+htmlcov/
+.pytest_cache/
