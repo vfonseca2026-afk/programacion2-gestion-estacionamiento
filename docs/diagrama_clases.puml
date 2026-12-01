@@ -1,0 +1,120 @@
+@startuml dominio
+title Dominio y cálculo polimórfico
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class ModalidadCobro {
+  - __tarifa : int
+  + tarifa : int <<property>>
+  + __init__(tarifa : int)
+  {static} + validar_periodo(ingreso, salida) : None
+  {abstract} + calcular_importe(ingreso, salida) : int
+}
+class ModalidadPorMinuto {
+  + calcular_importe(ingreso, salida) : int
+}
+class ModalidadDiaria {
+  + calcular_importe(ingreso, salida) : int
+}
+class ModalidadMensual {
+  + calcular_importe(ingreso, salida) : int
+}
+class Vehiculo {
+  - __patente : str
+  - __responsable : str
+  - __contacto : str
+  + patente : str <<property>>
+  + responsable : str <<property>>
+  + contacto : str <<property>>
+  + __init__(patente, responsable, contacto)
+  {static} + validar_texto(valor, campo) : str
+}
+class Estadia {
+  - __vehiculo_id : int
+  - __ingreso : datetime
+  - __modalidad : ModalidadCobro
+  - __salida : datetime | None
+  - __monto : int | None
+  + vehiculo_id : int <<property>>
+  + ingreso : datetime <<property>>
+  + modalidad : ModalidadCobro <<property>>
+  + salida : datetime | None <<property>>
+  + monto : int | None <<property>>
+  + activa : bool <<property>>
+  + finalizar(salida) : int
+}
+class Suscripcion {
+  - __vehiculo_id : int
+  - __inicio : datetime
+  + vehiculo_id : int <<property>>
+  + inicio : datetime <<property>>
+  + fin : datetime <<property calculada>>
+  + esta_vigente(fecha) : bool
+  + se_superpone_con(otra : Suscripcion) : bool
+  {static} + validar_fecha(valor) : None
+}
+ModalidadCobro <|-- ModalidadPorMinuto
+ModalidadCobro <|-- ModalidadDiaria
+ModalidadCobro <|-- ModalidadMensual
+Estadia --> "1" ModalidadCobro : delega cálculo
+note bottom of Suscripcion
+  Período: [inicio, inicio + 30 días).
+  En dominio se conserva vehiculo_id;
+  las relaciones navegables están en el ORM.
+end note
+note bottom of ModalidadMensual
+  tarifa = precio de contratación.
+  calcular_importe = 0 para estadía cubierta.
+end note
+@enduml
+
+@startuml persistencia
+title Clases ORM y relaciones persistentes
+skinparam classAttributeIconSize 0
+hide empty members
+
+class VehiculoModel <<ORM>> {
+  + id : int <<PK>>
+  + patente : str <<UNIQUE>>
+  + responsable : str
+  + contacto : str
+}
+class EstadiaModel <<ORM>> {
+  + id : int <<PK>>
+  + vehiculo_id : int <<FK>>
+  + ingreso : datetime
+  + salida : datetime | None
+  + modalidad : str
+  + tarifa : int
+  + monto : int | None
+  + suscripcion_id : int | None <<FK>>
+}
+class SuscripcionModel <<ORM>> {
+  + id : int <<PK>>
+  + vehiculo_id : int <<FK>>
+  + inicio : datetime
+  + fin : datetime
+  + tarifa : int
+}
+class PagoModel <<ORM>> {
+  + id : int <<PK>>
+  + fecha : datetime
+  + monto : int
+  + modalidad : str
+  + estadia_id : int | None <<FK, UNIQUE>>
+  + suscripcion_id : int | None <<FK, UNIQUE>>
+}
+VehiculoModel "1" -- "0..*" EstadiaModel
+VehiculoModel "1" -- "0..*" SuscripcionModel
+SuscripcionModel "0..1" -- "0..*" EstadiaModel : cobertura
+EstadiaModel "0..1" -- "0..1" PagoModel : origen
+SuscripcionModel "0..1" -- "0..1" PagoModel : origen
+note bottom of PagoModel
+  Exactamente uno de los dos orígenes (XOR).
+  La salida mensual cubierta no genera pago.
+end note
+note bottom of EstadiaModel
+  Índice único parcial por vehiculo_id
+  cuando salida IS NULL.
+end note
+@enduml
