@@ -104,7 +104,7 @@ Se agregan cuatro vehículos, dos suscripciones, cuatro estadías y cuatro pagos
 
 Con todos los archivos de esta entrega integrados se esperan 42 pruebas. Usan bases en memoria o archivos temporales; no modifican `estacionamiento.db`. Cubren dominio, redondeos, vigencia, superposición, duplicados, atomicidad, reportes y datos de ejemplo. La prueba de persistencia cierra el motor y vuelve a abrir el archivo SQLite.
 
-Las pruebas automatizadas no sustituyen la comprobación manual de formularios, mensajes y actualización de tablas. El informe distingue los resultados automáticos de las verificaciones visuales pendientes o realizadas.
+El informe documenta los resultados de las pruebas automatizadas y enlaza su salida de ejecución.
 
 ## Organización
 
