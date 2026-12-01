@@ -5,12 +5,12 @@ from datetime import datetime
 class ModalidadCobro(ABC):
     """Contrato común para calcular el cobro de una estadía."""
 
-    def init(self, tarifa: int):
+    def __init__(self, tarifa: int):
         self.tarifa = tarifa
 
     @property
     def tarifa(self) -> int:
-        return self.tarifa
+        return self.__tarifa
 
     @tarifa.setter
     def tarifa(self, valor: int) -> None:
@@ -20,7 +20,7 @@ class ModalidadCobro(ABC):
         if valor <= 0:
             raise ValueError("La tarifa debe ser mayor que cero.")
 
-        self.tarifa = valor
+        self.__tarifa = valor
 
     @staticmethod
     def validar_periodo(ingreso: datetime, salida: datetime) -> None:
