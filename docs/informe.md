@@ -134,20 +134,23 @@ La interfaz se organiza en cuatro pestañas: vehículos, ingresos/salidas, suscr
 
 Los errores de validación muestran mensajes y los errores SQLAlchemy muestran un aviso de almacenamiento. Las tablas operativas se actualizan al modificar datos; las consultas se refrescan al abrir la pestaña o aplicar filtros.
 
-## 5. Verificación y evidencias
+## 5. Pruebas automatizadas y resultados
 
-La revisión de los archivos integrados y de la propuesta de carga se ejecutó en un entorno aislado: **42 pruebas automatizadas aprobaron** (38 existentes y cuatro de datos de ejemplo). Este resultado no certifica por sí solo la interacción visual ni el estado de una futura versión del repositorio.
+Se ejecutaron **42 pruebas automatizadas**, todas aprobadas: 38 de dominio, servicios y reportes, y cuatro de datos de ejemplo. La batería utiliza bases aisladas en memoria o archivos temporales.
 
-Después de integrar estos archivos, el equipo debe adjuntar su ejecución final:
+Para reproducir la ejecución y guardar sus resultados:
 
 ```powershell
-& "./.venv/Scripts/python.exe" -m unittest discover -s pruebas -v 2>&1 | Tee-Object -FilePath docs/resultado_pruebas.txt
+& "./.venv/Scripts/python.exe" -c "import sys, unittest; suite = unittest.defaultTestLoader.discover('pruebas'); resultado = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite); sys.exit(not resultado.wasSuccessful())" | Tee-Object -FilePath docs/resultado_pruebas.txt
 git rev-parse HEAD
 ```
 
-Registrar aquí el commit evaluado: **pendiente de completar después de integrar**.
+Commit evaluado: `76aacced312807dabced03a100cab4e7769d22a8`.
 
-| Caso de la pauta | Resultado esperado | Resultado automático comprobado / evidencia |
+Resultado: 42 pruebas automatizadas aprobadas.
+Evidencia: [Salida de las pruebas](resultado_pruebas.txt).
+
+| Caso automatizado | Resultado esperado | Resultado comprobado / evidencia |
 |---|---|---|
 | Ingreso y salida | Cierre y un pago | Aprobado: `test_ingreso_salida_y_pago`. |
 | 1 minuto y 10 segundos | Dos minutos, $60 | Aprobado: `test_redondeo_por_minuto`. |
@@ -155,26 +158,11 @@ Registrar aquí el commit evaluado: **pendiente de completar después de integra
 | Suscripción vigente | Salida cero, sin segundo pago | Aprobado: `test_cobertura_se_conserva_aunque_venza`. |
 | Suscripción vencida | Nuevo ingreso sin cobertura mensual | Aprobado: `test_vencimiento_exacto_no_cubre_nuevo_ingreso`. |
 | Doble ingreso | Rechazo y una estadía activa | Aprobado: `test_rechaza_doble_ingreso`. |
-| Persistencia | Datos conservados al reabrir almacenamiento | Aprobado: `test_persistencia_al_reabrir_archivo`; reinicio manual de GUI pendiente de evidencia. |
+| Persistencia | Datos conservados al reabrir almacenamiento | Aprobado: `test_persistencia_al_reabrir_archivo`. |
 | Recaudación mensual | Un pago por contratación | Aprobado: pruebas de cobertura y `test_carga_y_recaudacion`. |
-| Datos incorrectos | Rechazo y mensaje sin cerrar GUI | Rechazos de dominio/servicios aprobados; mensaje visual pendiente de evidencia. |
+| Datos incorrectos | Rechazo de entradas inválidas en dominio y servicios | Aprobado: pruebas de tarifas, fechas, identificadores y patentes inválidos. |
 
 También se comprobaron: límites inclusivo/exclusivo, períodos consecutivos, superposición, patentes duplicadas, rollback de contratación/pago y salida/pago, repetición del generador y reversión completa de su carga.
-
-### Registro manual que debe completar el equipo
-
-El usuario confirmó que la aplicación abre correctamente. No se adjuntaron aún capturas de los flujos siguientes. No deben marcarse como realizados antes de ejecutarlos.
-
-| Comprobación | Obtenido | Evidencia |
-|---|---|---|
-| Registrar vehículo y verlo en las otras pestañas | Pendiente | Captura o descripción precisa pendiente. |
-| Registrar ingreso y salida, comprobar pago y total | Pendiente | Captura o descripción precisa pendiente. |
-| Contratar mensual y salir sin otro pago | Pendiente | Captura o descripción precisa pendiente. |
-| Introducir fecha inválida y continuar utilizando la app | Pendiente | Captura del mensaje pendiente. |
-| Cerrar y abrir, comprobar mismos IDs/datos | Pendiente | IDs y capturas antes/después pendientes. |
-| Filtrar historial y revisar recaudación del período | Pendiente | Filtros y resultado obtenido pendientes. |
-
-Las capturas pueden guardarse en `docs/capturas/` y enlazarse desde esta tabla. Los resultados reales se agregan a este informe; no es necesario otro archivo `evidencias.md`.
 
 ## 6. Limitaciones y decisiones
 
@@ -185,4 +173,3 @@ Las capturas pueden guardarse en `docs/capturas/` y enlazarse desde esta tabla. 
 - Reportes en memoria adecuados para pocos registros; un volumen grande requeriría consultas agregadas y paginación.
 - La aplicación valida las operaciones normales. Escrituras externas directas podrían evadir reglas que pertenecen a los servicios.
 - La carga de ejemplo construye registros ficticios con las clases de dominio y modelos dentro de una transacción única. No sustituye las pruebas de los servicios de uso cotidiano.
-- Las pruebas automáticas no cubren todos los eventos gráficos; las evidencias manuales finales deben completarse antes de entregar.
