@@ -1,3 +1,8 @@
+
+# Registrar() crea un objeto vehiculo para validad los datos y normalizar la patente.
+# Luego comprueba que la patente esté disponible, guarda el vehículo y confirma la operación.
+# listar() devuelve los vehículos registrados.
+
 from sqlalchemy.exc import IntegrityError
 
 from dominio.vehiculo import Vehiculo

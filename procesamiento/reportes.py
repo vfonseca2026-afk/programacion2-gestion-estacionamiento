@@ -1,3 +1,11 @@
+
+# filtrar_pagos(): Selecciona pagos por patente, modalidad y fecha. Usa filter() con una
+# lambda para decidir qué pagos cumplen las condiciones, y map() para devolver una copia de cada
+# registro seleccionado.
+
+# resumir_recaudacion(): Devuelve el total recaudado, la cantidad de pagos y los subtotales por modalidad.
+# Usa filter() para separar las modalidades y reduce() para sumer los importes.
+
 from datetime import datetime
 from functools import reduce
 

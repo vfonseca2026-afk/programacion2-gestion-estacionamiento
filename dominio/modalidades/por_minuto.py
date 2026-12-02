@@ -1,3 +1,7 @@
+
+# Calcula el importe de una estadía por cada minuto iniciado, con un mínimo de un minuto.
+# divmod() separa los minutos completos del tiempo sobrante. Si sobra tiempo, se cobra un minuto adicional.
+
 from datetime import datetime, timedelta
 
 from dominio.modalidades.modalidad_cobro import ModalidadCobro

@@ -1,3 +1,7 @@
+
+# Busca estadías por ID, comprueba si un vehículo tiene una activa, registra ingresos y lista
+# estadías. También agrega el pago de una salida cuando el servicio ya calculó que corresponde.
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

@@ -1,3 +1,8 @@
+
+# Punto de entrada del programa. Cuando se ejecuta prepara
+# la base de datos y abre la ventana. Si la base falla al inicializarse
+# Muestra un aviso y termina el arranque.
+
 import tkinter as tk
 from tkinter import messagebox
 

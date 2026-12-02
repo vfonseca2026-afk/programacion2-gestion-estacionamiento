@@ -1,3 +1,8 @@
+
+# Traduce las clases VehiculoModel, EstadiaModel, SuscripcionModel y PagoModel
+# a tablas de SQLite. Define columnas, relaciones y restricciones, como una patente única,
+# una sola estadía activa por vehículo y un pago asociado a una estadía o a una suscripción.
+
 from datetime import datetime
 
 from sqlalchemy import (

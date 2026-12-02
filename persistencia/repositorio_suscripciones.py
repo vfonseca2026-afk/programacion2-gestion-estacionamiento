@@ -1,3 +1,8 @@
+
+# Comprueba si existe el vehículo, busca si un período se cruza con otro
+# y encuentra la suscripción vigente en una fecha. También agrega el pago de una salida cuando el servicio
+# ya calculó que corresponde.
+
 from datetime import datetime
 
 from sqlalchemy import select

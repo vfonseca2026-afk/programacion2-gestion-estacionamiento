@@ -1,3 +1,9 @@
+
+# Representa 30 días de cobertura para un vehículo. Guarda el ID del vehículo y el inicio,
+# calcula el término y permite responder dos preguntas distintas: ¿Esta fecha está cubierta?
+# y ¿Estos dos periodos se cruzan?
+
+
 from datetime import datetime, timedelta
 
 

@@ -1,3 +1,8 @@
+
+# Define la ubicación de estacionamiento.db, configura el motor de SQLALchemy
+# y habilita las claves foráneas de SQLite. SessionLocal crea las sesiones que usan los servicios.
+# Al arrancar, inicializar_base() crea las tablas que faltan.
+
 from pathlib import Path
 
 from sqlalchemy import create_engine, event

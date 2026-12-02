@@ -1,3 +1,10 @@
+
+# Registrar_ingreso(): Comprueba que el vehículo exista y que no tenga una estadía activa.
+# Si encuentra una suscripción vigente, asigna la modalidad mensual.
+# registrar_salida(): reconstruye la modalidad guardada, llama a Estadia.finalizar() y confirma
+# la salida con su pago cuando corresponde. presentes() consulta las estadías activas e hitorial()
+# permite filtrarlas junto con las ya cerradas.
+
 from datetime import datetime
 
 from sqlalchemy.exc import IntegrityError

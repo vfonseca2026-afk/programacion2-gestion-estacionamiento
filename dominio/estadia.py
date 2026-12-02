@@ -1,3 +1,8 @@
+
+# Representa la permanencia de un vehículo en el estacionamiento.
+# Al finalizar, Estadia controla cuán puede cerrarse y le pide a su modalidad
+# que calcule cuánto cobrar. El servicio toma ese resultado y lo guarda.
+
 from datetime import datetime
 
 from dominio.modalidades.modalidad_cobro import ModalidadCobro

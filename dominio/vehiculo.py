@@ -1,3 +1,8 @@
+
+# Define qué datos tiene un vehículo y cómo se validan. La idea central
+# es que crear un vehiculo ya ejecuta las validaciones. El servicio usa ese objeto
+# para buscar y guardar la patente en su forma normalizada.
+
 class Vehiculo:
     """Vehículo y datos de contacto de su responsable."""
 

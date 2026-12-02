@@ -1,3 +1,8 @@
+
+# Busca vehículos por patente o ID, los lista y agrega nuevos registros. Recibe la patente ya normalizada.
+# El servicio usa la busqueda para decidir si rechaza un duplicado.
+
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

@@ -1,3 +1,7 @@
+
+# Calcula cuánto cobrar al salir por una estadía que ya tiene cobertura mensual.
+# La tarifa es el precio de contratar la suscripción. El $0 es el cobro adicional de esa salida.
+
 from datetime import datetime
 
 from dominio.modalidades.modalidad_cobro import ModalidadCobro

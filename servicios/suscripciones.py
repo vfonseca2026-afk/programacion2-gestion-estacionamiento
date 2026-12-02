@@ -1,3 +1,8 @@
+
+# contratar(): Valida el período, comprueba que el vehículo exista y busca superposiciones.
+# Si puede contratarse, guarda la suscripción y su pago en una sola transacción. Si falla una parte,
+# revierte la operación completa.
+
 from datetime import datetime
 
 from sqlalchemy.exc import IntegrityError

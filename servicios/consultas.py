@@ -1,3 +1,7 @@
+
+# historial_pagos(): obtiene los pagos del repositorio y se los pasa a filtrar_pagos().
+# recaudacion() reutiliza ese gistorial con el período solicitado u llama a resumir_recaudación().
+
 from persistencia.base_datos import SessionLocal
 from persistencia.repositorio_pagos import RepositorioPagos
 from procesamiento.reportes import filtrar_pagos, resumir_recaudacion

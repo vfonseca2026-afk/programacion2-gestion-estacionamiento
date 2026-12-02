@@ -1,3 +1,8 @@
+
+# Define la clase base de las tres modalidades de cobro. Comparte dos reglas:
+# la tarifa debe ser un entero positivo y las fechas de la estadía deben de formar un período válido.
+# cada subclase aporta su propia fórmula en calcular_importe().
+
 from abc import ABC, abstractmethod
 from datetime import datetime
 

@@ -1,3 +1,8 @@
+
+# Lee los pagos, los ordena del más reciente al más antiguo y obtiene la patente a través
+# de la estadía o suscripción que originó cada pago. Entrega esos datos al servicio de consultas
+# para filtrar y calcular la recaudación.
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
